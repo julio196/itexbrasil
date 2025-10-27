@@ -1,0 +1,461 @@
+/*
+Arquivo de estilos centralizado (theme-dia-offwhite-contraste.css)
+★ VERSÃO DIA OFF-WHITE INTENSO COM CONTRASTE E LARANJA PROTAGONISTA ★
+*/
+
+:root {
+    /* Destaques Laranja (Mantido) */
+    --color-primary-accent: #F28705;
+    --color-secondary-accent: #D97706; 
+    
+    /* ★ TEMA DIA OFF-WHITE COM CONTRASTE ★ */
+    --color-background-body: #FAF9F6; /* Off-white principal */
+    --color-background-section: #FAF9F6; /* Seções principais off-white */
+    --color-background-alt-section: #F0F0EE; /* ★ Cinza quente suave para contraste */
+    --color-background-card: #FFFFFF; /* ★ Cards brancos para maior destaque */
+    --color-text-primary: #1F2937; /* Cinza bem escuro */
+    --color-text-secondary: #4B5563; /* Cinza médio/escuro */
+    --color-border-light: #E5E7EB; /* Cinza claro para bordas */
+    --color-border-error: #EF4444; /* Vermelho mais forte */
+    
+    /* Textos sobre fundo destacado (laranja) */
+    --color-text-on-accent-primary: #FFFFFF; 
+    --color-text-on-accent-secondary: #FFFFFF; /* ★ Alterado para branco puro ★ */
+
+    --header-bg: rgba(255, 255, 255, .85); /* Glassmorphism branco */
+    --footer-bg: rgba(242, 135, 5, 0.90); /* ★ Rodapé com fundo LARANJA MAIS OPACO ★ */
+    --header-shadow: rgba(0, 0, 0, .08); /* Sombra mais suave */
+    --footer-shadow: rgba(0, 0, 0, .08); 
+    --card-shadow: rgba(0, 0, 0, .10); /* Sombra um pouco mais visível nos cards brancos */
+    --form-bg: #FFFFFF; /* Fundo branco para inputs */
+
+    /* Efeito Glow Adaptado */
+    --color-primary-glow: rgba(242, 135, 5, 0.4); 
+    --moderate-glow-effect: 0 0 15px var(--color-primary-glow); 
+    --intense-shadow-effect: 0 10px 25px -3px rgba(0, 0, 0, 0.15), 0 4px 6px -4px rgba(0, 0, 0, 0.1); 
+}
+
+body {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    font-family: 'Lato', sans-serif;
+    background-color: var(--color-background-body);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--color-text-primary);
+}
+
+/* Linha laranja abaixo dos títulos de seção */
+section > .container > .text-center h2::after { /* Seletor mais específico */
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--color-primary-accent);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+    box-shadow: var(--moderate-glow-effect);
+}
+/* Remove a linha de seções que não precisam */
+#inicio h2::after, #contato h2::after { 
+    display: none; 
+} 
+#contato header p { color: var(--color-text-secondary); } 
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px) }
+    to { opacity: 1; transform: translateY(0) }
+}
+
+@keyframes button-float {
+    0%, 100% { transform: translateY(5px) }
+    50% { transform: translateY(-5px) }
+}
+
+@keyframes kenburns {
+    0% { transform: scale(1.05) translate(0, 0); }
+    100% { transform: scale(1.15) translate(-1%, 1%); }
+}
+
+.hero-bg-image {
+    animation: kenburns 30s ease-out forwards;
+}
+
+.hero-text-shadow { text-shadow: 0 2px 8px rgba(0, 0, 0, .4) } 
+.accent-text { color: var(--color-primary-accent) }
+
+.accent-bg {
+    background-color: var(--color-primary-accent);
+    color: #FFFFFF;
+    border: 2px solid transparent;
+    transition: all 0.25s ease-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.accent-bg:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+}
+.accent-bg-hover:hover {
+    background-color: var(--color-secondary-accent);
+    color: #FFFFFF;
+    box-shadow: var(--intense-shadow-effect), var(--moderate-glow-effect);
+    transform: translateY(-4px);
+}
+
+.text-primary { color: var(--color-text-primary) }
+.text-secondary { color: var(--color-text-secondary) }
+
+/* Aplica fundo padrão off-white */
+.bg-section { background-color: var(--color-background-section); } 
+/* ★ Aplica fundo cinza alternativo a seções específicas ★ */
+#diferenciais, #faq { background-color: var(--color-background-alt-section); } /* Removido #clientes */
+/* Garante que o footer use a cor definida na variável --footer-bg */
+footer.bg-section { background-color: var(--footer-bg); } /* Garante cor translúcida */
+
+.bg-card { background-color: var(--color-background-card); }
+.border-light { border-color: var(--color-border-light); }
+
+.btn-outline-accent { 
+    background-color: transparent;
+    border: 2px solid var(--color-primary-accent); 
+    color: var(--color-primary-accent);
+    transition: all 0.25s ease-out;
+}
+.btn-outline-accent:hover { 
+    background-color: var(--color-primary-accent);
+    color: #FFFFFF;
+    box-shadow: var(--intense-shadow-effect), var(--moderate-glow-effect);
+    transform: translateY(-4px);
+    border-color: var(--color-primary-accent);
+}
+.btn-outline-accent:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+}
+
+.nav-link { color: var(--color-text-primary); transition: color .3s ease, transform .2s ease; display: inline-block; position: relative; padding: 0.25rem; }
+.nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; background-color: var(--color-primary-accent); transition: all .3s ease }
+.nav-link:hover::after { width: 100%; left: 0 }
+.nav-link:hover { color: var(--color-primary-accent) }
+.nav-link.nav-active { color: var(--color-primary-accent); font-weight: 600 }
+.nav-link.nav-active::after { 
+    width: 100%; 
+    left: 0;
+    background-color: var(--color-primary-accent);
+    box-shadow: var(--moderate-glow-effect); 
+}
+
+.submenu { opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity .3s ease, transform .3s ease, visibility .3s; box-shadow: 0 10px 25px rgba(0, 0, 0, .08); background-color: #FFFFFF; border: 1px solid var(--color-border-light); } 
+.submenu a { color: var(--color-text-secondary); transition: background-color .3s, color .3s }
+.submenu a:hover { background-color: var(--color-background-body); color: var(--color-primary-accent) } 
+.submenu.active { opacity: 1; transform: translateY(0); visibility: visible }
+
+.animated-element { opacity: 0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.25,.8,.25,1), transform .8s cubic-bezier(.25,.8,.25,1) }
+.animated-element.is-visible { opacity: 1; transform: translateY(0) }
+
+#back-to-top, #whatsapp-button { transition: opacity .4s, transform .4s, background-color .3s, box-shadow .3s; }
+#back-to-top, #whatsapp-button { animation: button-float 3s ease-in-out infinite }
+#back-to-top:hover, #whatsapp-button:hover {
+     box-shadow: var(--moderate-glow-effect);
+}
+
+.card-hover-effect { 
+    border: 1px solid var(--color-border-light);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+}
+.card-hover-effect:hover { 
+    transform: translateY(-8px);
+    box-shadow: var(--intense-shadow-effect), var(--moderate-glow-effect);
+    border-color: var(--color-primary-accent); 
+}
+
+.partner-card .description {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease-out, opacity 0.4s ease-out;
+    overflow: hidden;
+}
+.partner-card:hover .description {
+    max-height: 300px;
+    opacity: 1;
+}
+
+.logo-grayscale { filter: grayscale(100%) brightness(1.1) contrast(0.9); opacity: .6; transition: all .3s ease; mix-blend-mode: multiply; } /* Ajustado para fundo claro */
+.logo-grayscale:hover { filter: grayscale(0); opacity: 1; }
+
+input, textarea { 
+    background-color: var(--form-bg); 
+    border: 1px solid var(--color-border-light);
+    color: var(--color-text-primary);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+input:focus, textarea:focus, details[open] { 
+    box-shadow: 0 0 0 3px var(--color-primary-glow);
+    border-color: var(--color-primary-accent);
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder { color: var(--color-text-secondary); opacity: 0.8; }
+
+.form-input-error { border-color: var(--color-border-error) !important; }
+.form-input-error:focus { 
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, .4) !important;
+}
+.error-message { color: var(--color-border-error); font-size: 0.875rem; }
+#submit-button:disabled { background-color: #D1D5DB; color: #9CA3AF; cursor: not-allowed; transform: scale(1); box-shadow: none; animation: none;}
+
+#header { 
+    background-color: var(--header-bg); 
+    box-shadow: 0 1px 4px var(--header-shadow); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    z-index: 999;
+    position: fixed; 
+}
+
+/* ★ ESTILO RODAPÉ LARANJA GLASS SUAVE ★ */
+footer {
+    background-color: var(--footer-bg); /* Usa a cor laranja translúcida definida */
+    box-shadow: 0 -2px 8px var(--footer-shadow); /* Sombra suave para cima */
+    backdrop-filter: blur(12px); /* ★ Adiciona efeito glass ★ */
+    -webkit-backdrop-filter: blur(12px); /* ★ Adiciona efeito glass ★ */
+    position: relative; 
+    z-index: 10; 
+    border-top: none; /* Remove borda sólida */
+}
+
+/* ★ ESTILO COPYRIGHT CONTAINER - BRANCO COM NEVOA ★ */
+.footer-copyright {
+    background-color: var(--header-bg); /* Usa a cor do header (agora branco com nevoa) */
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); 
+    box-shadow: 0 -1px 4px var(--header-shadow); /* Sombra para cima */
+    border-top: 1px solid var(--color-border-light); /* Borda superior clara */
+    margin-top: 3rem; /* mt-12 */
+    padding-top: 1.5rem; /* Ajustado */
+    padding-bottom: 1.5rem; /* Ajustado */
+    /* Centralização Flexbox Adicionada */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer-copyright p {
+    color: var(--color-text-primary) !important; /* ★ Cor do texto principal (cinza escuro) para contraste no fundo branco ★ */
+    font-size: 0.75rem; /* text-xs */
+}
+
+#mobile-menu { background-color: var(--color-background-body); border-top: 1px solid var(--color-border-light); } 
+.mobile-nav-link:hover { background-color: #F5F5F4; } /* Hover cinza quente */
+
+details { transition: background-color .3s ease }
+details[open] { background-color: rgba(0, 0, 0, .03) }
+details>summary { list-style: none; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--color-text-primary); cursor: pointer; }
+details>summary::-webkit-details-marker { display: none }
+details>summary::after { content: '+'; font-size: 1.5rem; font-weight: 400; color: var(--color-primary-accent); transition: transform .3s ease }
+details[open]>summary::after { transform: rotate(45deg) }
+
+.marquee-container { padding: 1.5rem 0; overflow: hidden; background-color: var(--color-background-section); border-top: 1px solid var(--color-border-light); border-bottom: 1px solid var(--color-border-light); white-space: nowrap }
+.marquee-content { display: inline-block; animation: marquee 60s linear infinite; font-size: 1rem; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.1em; }
+.marquee-content span { margin: 0 2rem }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) } 40% { transform: translateY(-15px) } 60% { transform: translateY(-10px) } }
+.scroll-down-indicator { animation: bounce 2s infinite }
+
+.custom-file-upload { border: 2px dashed var(--color-border-light); border-radius: 1rem; padding: 1rem; text-align: center; cursor: pointer; transition: border-color .3s ease, background-color .3s ease, box-shadow .3s ease; }
+.custom-file-upload:hover { 
+    border-color: var(--color-primary-accent); 
+    background-color: rgba(0, 0, 0, .02);
+    box-shadow: var(--moderate-glow-effect);
+}
+
+.map-container { border-radius: 1rem; overflow: hidden; border: 1px solid var(--color-border-light) }
+
+#inicio .text-on-image { 
+    color: #FFFFFF; 
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+#inicio .btn-outline-accent { border-color: #FFFFFF; color: #FFFFFF; }
+#inicio .btn-outline-accent:hover { 
+    background-color: #FFFFFF; 
+    color: var(--color-primary-accent); 
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+/* ★ COR DO TEXTO NO RODAPÉ LARANJA ★ */
+/* Títulos */
+footer h3 { 
+    color: var(--color-text-on-accent-primary) !important; 
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* ★ Sombra sutil para legibilidade */
+} 
+/* Parágrafos, Spans, Itens de Lista (exceto links) - Aplicado APENAS ao grid principal */
+footer .grid > div p, 
+footer .grid > div li span,
+footer .grid > div span { 
+    color: var(--color-text-on-accent-secondary) !important; 
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* ★ Sombra sutil para legibilidade */
+}
+/* Links - Aplicado APENAS ao grid principal */
+footer .grid > div a { 
+    color: var(--color-text-on-accent-secondary) !important; 
+    transition: color 0.2s ease;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* ★ Sombra sutil para legibilidade */
+}
+footer .grid > div a:hover { 
+    color: var(--color-text-on-accent-primary) !important; 
+}
+
+/* Logo no rodapé: ajuste para branco */
+.footer-logo { 
+    filter: brightness(0) invert(1); 
+} 
+
+
+.tab-list-bg {
+    background-color: #E5E7EB; /* Fundo cinza claro para contraste */
+    border-color: var(--color-border-light);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+}
+.tab-button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--color-text-secondary);
+}
+.tab-button:not(.active):hover {
+    background-color: var(--color-background-card);
+    color: var(--color-primary-accent); 
+    box-shadow: 0 2px 4px rgba(0,0,0,.05);
+}
+.tab-button.active {
+    background-color: var(--color-primary-accent);
+    color: white;
+    box-shadow: var(--intense-shadow-effect), var(--moderate-glow-effect);
+}
+
+.solution-list { list-style-type: none; padding-left: 0; }
+.solution-list li { position: relative; padding-left: 1.75rem; margin-bottom: 0.5rem; }
+.solution-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    color: var(--color-primary-accent); 
+    font-weight: bold;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* Estilos para cards de depoimento (melhorados) */
+.testimonial-card {
+    background-color: var(--color-background-card);
+    border: 1px solid var(--color-border-light);
+    padding: 1.5rem;
+    border-radius: 0.75rem; /* Ajustado */
+    box-shadow: 0 4px 10px var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    text-align: center; /* Centralizado */
+}
+.testimonial-card img.avatar { /* Estilo para avatar */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    object-fit: cover;
+    border: 3px solid var(--color-primary-accent);
+}
+.testimonial-card p { 
+    font-style: italic; 
+    color: var(--color-text-secondary); 
+    margin-bottom: 1rem; /* Espaço antes do footer */
+    position: relative;
+    padding: 0 1rem;
+}
+ /* Aspas decorativas */
+.testimonial-card p::before,
+.testimonial-card p::after {
+    content: '"';
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    color: var(--color-primary-accent);
+    opacity: 0.3;
+    position: absolute;
+    line-height: 1;
+}
+.testimonial-card p::before { top: -0.5rem; left: -0.5rem; }
+.testimonial-card p::after { bottom: -1.5rem; right: -0.5rem; }
+
+.testimonial-card footer { 
+    margin-top: auto; /* Empurra para baixo */ 
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-light);
+    font-weight: 700; 
+    color: var(--color-text-primary); 
+}
+.testimonial-card footer span { /* Cargo/Empresa */
+    font-weight: 400;
+    color: var(--color-primary-accent); 
+    font-size: 0.875rem;
+    display: block;
+}
+
+.portfolio-card {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--color-background-card);
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 4px 10px var(--card-shadow);
+}
+.portfolio-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.portfolio-card-content { padding: 1rem 1.25rem; }
+.portfolio-card-content h3 {
+     color: var(--color-primary-accent);
+}
+
+/* Mapa sem filtro */
+#map-iframe-footer { 
+    filter: none; 
+}
+
+/* Ícones laranja */
+#diferenciais article svg {
+    color: var(--color-primary-accent);
+}
+/* Links contextuais laranja */
+.cta-contextual {
+    color: var(--color-primary-accent);
+}
+.cta-contextual svg {
+     color: var(--color-primary-accent);
+}
+
+/* Ajuste imagem aba solução */
+.solution-image {
+    max-width: 150px; /* Limita largura da imagem */
+    height: auto;
+    border-radius: 0.5rem;
+    margin-top: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+/* Container para imagens nas abas */
+.solution-image-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center; /* Centraliza no mobile */
+    margin-top: 1.5rem;
+}
+@media (min-width: 768px) { /* Ajusta no desktop */
+     .solution-image-container {
+         justify-content: flex-start; /* Alinha à esquerda no desktop */
+     }
+}
